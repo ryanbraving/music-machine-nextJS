@@ -1,0 +1,60 @@
+graph TB
+  subgraph Client ["Browser"]
+    direction TB
+    LP["Landing Page<br/><i>Create / Join Room</i>"]
+    RP["Room Page<br/><i>/room/[roomId]</i>"]
+
+    subgraph Hooks ["Hooks"]
+      US["useSocket<br/><i>Connection, state, emit</i>"]
+      UA["useAudioEngine<br/><i>Maxim.js playback</i>"]
+    end
+
+    subgraph Components ["Components"]
+      MM["MusicMachine"]
+      TT["TrackToggle × 6"]
+      SS["SpeedSlider"]
+      CS["ConnectionStatus"]
+    end
+
+    LP -->|navigate| RP
+    RP --> MM
+    MM --> TT
+    MM --> SS
+    MM --> CS
+    MM --> US
+    MM --> UA
+  end
+
+  subgraph Server ["Express.js Server"]
+    direction TB
+    SIO["Socket.IO"]
+    SH["SocketHandler<br/><i>Validation, Rate Limiting,<br/>Room Cleanup</i>"]
+    RR["RoomRepository<br/><i>CRUD, TTL Index</i>"]
+    HC["/api/health"]
+
+    SIO --> SH
+    SH --> RR
+  end
+
+  subgraph DB ["MongoDB"]
+    ROOMS[("rooms<br/><i>roomId, start, tracks ×6,<br/>slide, createdAt<br/>TTL: 24h</i>")]
+  end
+
+  US <-->|"joinRoom / update<br/>state / roomUsers / error"| SIO
+  RR <--> ROOMS
+
+  classDef clientBox fill:#1a1a2e,stroke:#a855f7,stroke-width:2px,color:#fafafa
+  classDef serverBox fill:#0f3460,stroke:#22c55e,stroke-width:2px,color:#fafafa
+  classDef dbBox fill:#1e1e2e,stroke:#f59e0b,stroke-width:2px,color:#fafafa
+  classDef hookNode fill:#2d1b69,stroke:#a855f7,color:#e0e0e0
+  classDef compNode fill:#1e1e3e,stroke:#6366f1,color:#e0e0e0
+  classDef serverNode fill:#0a2647,stroke:#22c55e,color:#e0e0e0
+  classDef dbNode fill:#2e1f0f,stroke:#f59e0b,color:#e0e0e0
+
+  class Client clientBox
+  class Server serverBox
+  class DB dbBox
+  class US,UA hookNode
+  class MM,TT,SS,CS,LP,RP compNode
+  class SIO,SH,RR,HC serverNode
+  class ROOMS dbNode

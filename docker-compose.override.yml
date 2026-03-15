@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      target: deps
+    command: npm run dev
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./server.ts:/app/server.ts
+      - ./next.config.js:/app/next.config.js
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tsconfig.server.json:/app/tsconfig.server.json
