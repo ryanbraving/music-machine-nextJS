@@ -53,7 +53,7 @@ npm run dev
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MONGODB_URI` | `mongodb://localhost:27017` | MongoDB connection string |
+| `MONGO_URL` | `mongodb://localhost:27017` | MongoDB connection string |
 | `DB_NAME` | `music_machine` | Database name |
 | `PORT` | `3000` | Server port |
 
