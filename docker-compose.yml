@@ -5,6 +5,7 @@ services:
       - "3000:3000"
     environment:
       - MONGO_URL=mongodb://mongo:27017
+      - MONGO_DB=musicmachine
       - DB_NAME=music_machine
       - NODE_ENV=production
     depends_on:
